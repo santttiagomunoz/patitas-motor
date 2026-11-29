@@ -35,5 +35,232 @@ cabeza
 │ dato: 15/03 (control de peso)            │     │ dato: 20/05 (limpieza dental)            │
 │ siguiente ───────────────────────────────┼────►│ siguiente ───────────────────────────────┼────► null
 └──────────────────────────────────────────┘     └──────────────────────────────────────────┘
+```
 
+### mc-2.1-d1
 
+## Diagramas de referencias — `ListaEnlazada` (6 casos)
+
+---
+
+### Parte A: `agregarAlFinal(dato)`
+
+#### Caso 1: Lista vacía (`tamanio: 0 -> 1`)
+* **Estado inicial:** `cabeza -> null`, `cola -> null`
+* **Referencias que cambian:**
+  1. `cabeza` pasa de `null` al `nuevoNodo`.
+  2. `cola` pasa de `null` al `nuevoNodo`.
+  3. `tamanio` aumenta de `0` a `1` (`nuevoNodo.siguiente` queda en `null`).
+
+```text
+ANTES:
+  cabeza ──► null
+  cola   ──► null
+
+DESPUÉS de agregarAlFinal(A):
+  cabeza ──┐
+           ▼
+         ┌───────────┬──────┐
+         │ dato: A   │ sig  ├──► null
+         └───────────┴──────┘
+           ▲
+  cola   ──┘
+```
+
+#### Caso 2: Lista con 1 nodo (`tamanio: 1 -> 2`)
+* **Estado inicial:** `cabeza -> [A]`, `cola -> [A]`
+* **Referencias que cambian:**
+  1. `cola.siguiente` (es decir, `[A].siguiente`) pasa de `null` al `nuevoNodo` (`[B]`).
+  2. `cola` pasa de `[A]` a `[B]`.
+  3. `cabeza` **no cambia** (sigue apuntando a `[A]`).
+  4. `tamanio` aumenta de `1` a `2`.
+
+```text
+ANTES:
+  cabeza ──┐
+           ▼
+         ┌───────────┬──────┐
+         │ dato: A   │ sig  ├──► null
+         └───────────┴──────┘
+           ▲
+  cola   ──┘
+
+DESPUÉS de agregarAlFinal(B):
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: A   │ sig  ├────►│ dato: B   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘
+                                        ▲
+  cola ─────────────────────────────────┘
+```
+
+#### Caso 3: Lista con varios nodos (`tamanio: n -> n + 1`)
+* **Estado inicial:** `cabeza -> [A] -> [B]`, `cola -> [B]`
+* **Referencias que cambian:**
+  1. `cola.siguiente` (`[B].siguiente`) pasa de `null` al `nuevoNodo` (`[C]`).
+  2. `cola` avanza de `[B]` a `[C]`.
+  3. `cabeza` **no cambia** (sigue apuntando a `[A]`).
+  4. `tamanio` aumenta en `1`.
+
+```text
+ANTES:
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: A   │ sig  ├────►│ dato: B   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘
+                                        ▲
+  cola ─────────────────────────────────┘
+
+DESPUÉS de agregarAlFinal(C):
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: A   │ sig  ├────►│ dato: B   │ sig  ├────►│ dato: C   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘     └───────────┴──────┘
+                                                                 ▲
+  cola ──────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Parte B: `agregarAlInicio(dato)`
+
+#### Caso 4: Lista vacía (`tamanio: 0 -> 1`)
+* **Estado inicial:** `cabeza -> null`, `cola -> null`
+* **Referencias que cambian:**
+  1. `cabeza` pasa de `null` al `nuevoNodo`.
+  2. `cola` pasa de `null` al `nuevoNodo`.
+  3. `tamanio` aumenta de `0` a `1` (`nuevoNodo.siguiente` queda en `null`).
+
+```text
+ANTES:
+  cabeza ──► null
+  cola   ──► null
+
+DESPUÉS de agregarAlInicio(A):
+  cabeza ──┐
+           ▼
+         ┌───────────┬──────┐
+         │ dato: A   │ sig  ├──► null
+         └───────────┴──────┘
+           ▲
+  cola   ──┘
+```
+
+#### Caso 5: Lista con 1 nodo (`tamanio: 1 -> 2`)
+* **Estado inicial:** `cabeza -> [A]`, `cola -> [A]`
+* **Referencias que cambian:**
+  1. `nuevoNodo.siguiente` (`[Z].siguiente`) apunta a la `cabeza` actual (`[A]`).
+  2. `cabeza` pasa de `[A]` al `nuevoNodo` (`[Z]`).
+  3. `cola` **no cambia** (sigue apuntando a `[A]`).
+  4. `tamanio` aumenta de `1` a `2`.
+
+```text
+ANTES:
+  cabeza ──┐
+           ▼
+         ┌───────────┬──────┐
+         │ dato: A   │ sig  ├──► null
+         └───────────┴──────┘
+           ▲
+  cola   ──┘
+
+DESPUÉS de agregarAlInicio(Z):
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: Z   │ sig  ├────►│ dato: A   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘
+                                        ▲
+  cola ─────────────────────────────────┘
+```
+
+#### Caso 6: Lista con varios nodos (`tamanio: n -> n + 1`)
+* **Estado inicial:** `cabeza -> [Z] -> [A]`, `cola -> [A]`
+* **Referencias que cambian:**
+  1. `nuevoNodo.siguiente` (`[Y].siguiente`) apunta a la `cabeza` actual (`[Z]`).
+  2. `cabeza` pasa de `[Z]` al `nuevoNodo` (`[Y]`).
+  3. `cola` **no cambia** (sigue apuntando al último nodo `[A]`).
+  4. `tamanio` aumenta en `1`.
+
+```text
+ANTES:
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: Z   │ sig  ├────►│ dato: A   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘
+                                        ▲
+  cola ─────────────────────────────────┘
+
+DESPUÉS de agregarAlInicio(Y):
+  cabeza ──► ┌───────────┬──────┐     ┌───────────┬──────┐     ┌───────────┬──────┐
+             │ dato: Y   │ sig  ├────►│ dato: Z   │ sig  ├────►│ dato: A   │ sig  ├──► null
+             └───────────┴──────┘     └───────────┴──────┘     └───────────┴──────┘
+                                                                 ▲
+  cola ──────────────────────────────────────────────────────────┘
+```
+
+### mc-3.3-d1
+
+## Diagramas de eliminación — `ListaEnlazada`
+
+### Caso 1: Eliminar la cabeza (`[A] -> [B] -> [C] -> null`, eliminar `A`)
+* **Referencias que cambian:**
+  1. `cabeza` pasa de `[A]` a `[B]` (`cabeza.siguiente`).
+  2. `cola` sigue en `[C]`.
+  3. `tamanio` disminuye en `1`.
+
+```text
+ANTES:
+  cabeza ──► [A] ──► [B] ──► [C] ──► null
+                               ▲
+  cola ────────────────────────┘
+
+DESPUÉS de eliminar(A):
+             [A] (desconectado)
+  cabeza ──► [B] ──► [C] ──► null
+                       ▲
+  cola ────────────────┘
+
+```
+
+### Caso 2: Eliminar un nodo intermedio (`[A] -> [B] -> [C] -> null`, eliminar `B`)
+* **Referencias que cambian:**
+  1. `anterior.siguiente` (`[A].siguiente`) pasa de `[B]` a `[C]` (`actual.siguiente`)
+  2. `cabeza` sigue en `[A]` y `cola` sigue en `[C]`
+  3. `tamanio` disminuye en `1`.
+
+```text
+ANTES:
+  cabeza ──► [A] ──► [B] ──► [C] ──► null
+                               ▲
+  cola ────────────────────────┘
+
+DESPUÉS de eliminar(B):
+  cabeza ──► [A] ──────────► [C] ──► null
+               [B] (saltado)   ▲
+  cola ────────────────────────┘
+```
+
+### Caso 3: Eliminar la cola (`[A] -> [B] -> [C] -> null`, eliminar `C`)
+* **Referencias que cambian:**
+  1. `anterior.siguiente` (`[B].siguiente`) pasa de `[C]` a `null`
+  2. `cola` retrocede de `[C]` a anterior `[B]`
+  3. `cabeza` sigue en `[A]`; `tamanio` disminuye en `1`.
+
+```text 
+ANTES:
+  cabeza ──► [A] ──► [B] ──► [C] ──► null
+                               ▲
+  cola ────────────────────────┘
+
+DESPUÉS de eliminar(C):
+  cabeza ──► [A] ──► [B] ──► null
+                       ▲     [C] (desconectado)
+  cola ────────────────┘
+```
+### mc-3.6-d1
+###  Complejidades y explicación
+ para la bitácoraComplejidad temporal de operaciones:
+- agregarAlInicio y agregarAlFinal (con punteros cabeza y cola): $O(1)$.
+- buscar(condicion): $O(n)$ en el peor caso (recorre hasta el final o hasta encontrar la coincidencia).
+- insertarDespuesDe(condicion, dato): $O(n)$ en el peor caso para ubicar el nodo objetivo; el enlace y la actualización de cola son $O(1)$.
+- eliminar(condicion): $O(n)$ en el peor caso para ubicar el nodo y su anterior; el desenlace y ajuste de punteros son $O(1)$.
+
+#### Por qué eliminar la cola en una lista simplemente enlazada requiere recorrerla:
+- Cada nodo solo guarda referencia a siguiente (no a anterior).
+- Aunque this.cola apunta directamente al último nodo, al eliminarlo necesitas que el penúltimo nodo pase a apuntar a null y se convierta en la nueva this.cola.
+- Sin enlace hacia atrás, la única forma de hallar ese penúltimo nodo es empezar en this.cabeza y avanzar nodo a nodo hasta llegar justo antes de this.cola, lo cual toma tiempo lineal $O(n)$.

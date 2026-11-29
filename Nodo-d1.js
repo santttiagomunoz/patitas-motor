@@ -1,4 +1,4 @@
-class Nodo{
+export class Nodo{
     constructor(dato){
         this.dato = dato
         this.siguiente = null
@@ -21,7 +21,7 @@ let acc = 0
 while(actual !== null){
     acc++
     total += actual.dato.costo
-    console.log(`nodo ${acc}`, actual)
+    //console.log(`nodo ${acc}`, actual)
     actual = actual.siguiente
 }
-console.log("Costo total:", total)
+//console.log("Costo total:", total)
