@@ -264,3 +264,15 @@ DESPUÉS de eliminar(C):
 - Cada nodo solo guarda referencia a siguiente (no a anterior).
 - Aunque this.cola apunta directamente al último nodo, al eliminarlo necesitas que el penúltimo nodo pase a apuntar a null y se convierta en la nueva this.cola.
 - Sin enlace hacia atrás, la única forma de hallar ese penúltimo nodo es empezar en this.cabeza y avanzar nodo a nodo hasta llegar justo antes de this.cola, lo cual toma tiempo lineal $O(n)$.
+
+
+### mc-4.5-d1
+### tabla de comparacion entre lista enlazada y arreglo
+
+| Operación | `ListaEnlazada` (Complejidad) | Arreglo / `Array` (Complejidad) | Notas |
+| :--- | :--- | :--- | :--- |
+| Agregar al final | $O(1)$ | $O(1)$ amortizado | En `ListaEnlazada` con puntero a `cola`; en `Array` con `.push()` (salvo redimensionamiento ocasional). |
+| Agregar al inicio | $O(1)$ | $O(n)$ | En `ListaEnlazada` solo reenlaza `cabeza`; en `Array` con `.unshift()` debe desplazar los $n$ elementos. |
+| Acceder a la atención número $k$ | $O(k)$ / $O(n)$ | $O(1)$ | En `ListaEnlazada` requiere avanzar nodo por nodo hasta $k$; en `Array` hay acceso directo por índice `arr[k]`. |
+| Buscar | $O(n)$ | $O(n)$ | En el peor caso ambas estructuras recorren secuencialmente hasta encontrar la coincidencia o llegar al final. |
+| Eliminar la primera | $O(1)$ | $O(n)$ | En `ListaEnlazada` solo mueve `cabeza` a `cabeza.siguiente`; en `Array` con `.shift()` desplaza los elementos restantes. |
