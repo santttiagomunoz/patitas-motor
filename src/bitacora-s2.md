@@ -276,3 +276,76 @@ DESPUÉS de eliminar(C):
 | Acceder a la atención número $k$ | $O(k)$ / $O(n)$ | $O(1)$ | En `ListaEnlazada` requiere avanzar nodo por nodo hasta $k$; en `Array` hay acceso directo por índice `arr[k]`. |
 | Buscar | $O(n)$ | $O(n)$ | En el peor caso ambas estructuras recorren secuencialmente hasta encontrar la coincidencia o llegar al final. |
 | Eliminar la primera | $O(1)$ | $O(n)$ | En `ListaEnlazada` solo mueve `cabeza` a `cabeza.siguiente`; en `Array` con `.shift()` desplaza los elementos restantes. |
+
+
+### mc-5.1-d2
+
+## Estado de la cola — Encolar (Lola, Toby, Mía) y desencolar una vez
+
+### 1. Después de `encolar("Lola")`
+* `frente` y `final` apuntan al único nodo (`Lola`).
+
+```text
+frente ──┐
+         ▼
+       ┌──────────┬───────────┐
+       │ dato:    │ siguiente │
+       │ "Lola"   │ ──► null  │
+       └──────────┴───────────┘
+         ▲
+final  ──┘
+```
+### Despues de encolar("Toby")
+- `[Lola].siguiente` pasa de null a `[Toby]`
+- `final` avanza de `[Lola]` a `[Toby]`; `frente` sigue en `[Lola]`
+
+```text
+frente
+  │
+  ▼
+┌──────────┬───────────┐     ┌──────────┬───────────┐
+│ dato:    │ siguiente ├────►│ dato:    │ siguiente │
+│ "Lola"   │           │     │ "Toby"   │ ──► null  │
+└──────────┴───────────┘     └──────────┴───────────┘
+                               ▲
+final  ────────────────────────┘
+```
+
+### Después de encolar("Mía")
+
+  `[Toby].siguiente` pasa de null a `[Mía].`
+
+  final avanza de `[Toby]` a `[Mía]`; frente sigue en `[Lola]`.
+
+```text
+frente
+  │
+  ▼
+┌──────────┬───────────┐     ┌──────────┬───────────┐     ┌──────────┬───────────┐
+│ dato:    │ siguiente ├────►│ dato:    │ siguiente ├────►│ dato:    │ siguiente │
+│ "Lola"   │           │     │ "Toby"   │           │     │ "Mía"    │ ──► null  │
+└──────────┴───────────┘     └──────────┴───────────┘     └──────────┴───────────┘
+                                                              ▲
+final  ───────────────────────────────────────────────────────┘
+```
+
+### Después de desencolar() (sale "Lola")
+
+  Sale "Lola" (el primer elemento en entrar).
+
+  frente avanza de `[Lola]` a `[Toby]`.
+
+  final permanece en `[Mía]`.
+
+[Lola] (desencolado / fuera de la cola)
+
+frente
+  │
+  ▼
+┌──────────┬───────────┐     ┌──────────┬───────────┐
+│ dato:    │ siguiente ├────►│ dato:    │ siguiente │
+│ "Toby"   │           │     │ "Mía"    │ ──► null  │
+└──────────┴───────────┘     └──────────┴───────────┘
+                               ▲
+final  ────────────────────────┘
+```

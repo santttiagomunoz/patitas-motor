@@ -1,6 +1,6 @@
 import {Cola} from '../src/dia-2/Cola-d2.js'
 
-
+//mc-5.4-d2
 const objetos = [{
     mascota: "pepe",
     tutor: "Pr Juan",

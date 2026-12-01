@@ -1,4 +1,4 @@
-import { ListaEnlazada } from "./ListaEnlazada-d1.js"
+import { ListaEnlazada } from "../ListaEnlazada-d1.js"
 
 //mc-4.1-d1
 export class RegistroClinico{
