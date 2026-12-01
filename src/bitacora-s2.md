@@ -339,6 +339,8 @@ final  ────────────────────────�
 
 [Lola] (desencolado / fuera de la cola)
 
+```text
+
 frente
   │
   ▼
@@ -349,3 +351,39 @@ frente
                                ▲
 final  ────────────────────────┘
 ```
+
+
+
+### mc-5.5-d2 comparacion arreglo VS cola
+
+
+## Benchmark: 100.000 turnos — `Cola` (Nodos) vs. `Array` (`push` / `shift`)
+
+* **Volumen de prueba:** 100.000 turnos (`{ mascota, tutor, horaLlegada, motivo }`).
+* **Entorno:** Node.js / V8 (medición con `performance.now()`).
+
+| Estructura | Encolar 100.000 (`encolar` / `push`) | Desencolar 100.000 (`desencolar` / `shift`) |
+| :--- | :--- | :--- | :--- |
+| `Cola` (con `Nodo`, `frente` y `final`) | `[9.048 ms]` | `[3.609ms]` | `[12.657 ms]` |
+| `Array` nativo (`push` / `shift`) | `[4.693 ms]` | `[123351/216 ms]` | `[13355.909 ms]` |
+
+* **Observación:** Encolar 100.000 elementos es muy rápido en ambas estructuras, pero al desencolar los 100.000 turnos la diferencia es marcada: `Cola.desencolar()` solo reasigna `this.frente`, mientras que `Array.shift()` debe desplazar los elementos restantes en cada extracción.
+
+### mc-5.6-d2 
+
+## Complejidad Big-O: `Cola` (Nodos) vs. `Array` (`push` / `shift`)
+
+| Operación | `Cola` (Nodos) — Temporal | `Array` (`push` / `shift`) — Temporal | Complejidad Espacial (por operación) | Justificación técnica |
+| :--- | :---: | :---: | :---: | :--- |
+| `encolar(dato)` / `.push(dato)` | $O(1)$ | $O(1)$ amortizado | $O(1)$ | La `Cola` enlaza el nuevo nodo a `this.final` y mueve el puntero. El `Array` agrega al final en el siguiente índice libre (salvo redimensionamiento ocasional). |
+| `desencolar()` / `.shift()` | $O(1)$ | $O(n)$ | $O(1)$ | La `Cola` solo avanza `this.frente = this.frente.siguiente`. El `Array` elimina el índice `0` y desplaza los $n - 1$ elementos restantes a la izquierda. |
+| `verFrente()` / `arr[0]` | $O(1)$ | $O(1)$ | $O(1)$ | Ambos consultan directamente el primer elemento (`this.frente.dato` o `arr[0]`) sin recorrer la estructura. |
+| `estaVacia()` / `arr.length === 0` | $O(1)$ | $O(1)$ | $O(1)$ | Ambos revisan estado ya conocido (`this._tamanio` / `this.frente` o `arr.length`) en tiempo constante. |
+| `tamanio()` / `arr.length` | $O(1)$ | $O(1)$ | $O(1)$ | El contador `this._tamanio` y `arr.length` entregan el tamaño sin contar elementos uno a uno. |
+
+* **Espacio total de la estructura ($n$ elementos):** Ambas ocupan $O(n)$ en memoria para almacenar $n$ turnos.
+
+### Explicación de la diferencia
+
+* **Por qué `.shift()` degrada a $O(n^2)$ al desencolar $n$ turnos:** Al sacar el elemento del índice `0` de un arreglo contiguo, el motor debe mover los $n - 1$ elementos restantes una posición hacia la izquierda para reindexarlos. Repetir `.shift()` para $100.000$ turnos implica $\frac{n(n - 1)}{2}$ desplazamientos acumulativos, es decir, $O(n^2)$ en total.
+* **Por qué la `Cola` con `Nodo` es $O(1)$ por operación y $O(n)$ en total:** Con punteros a `frente` y `final` y nodos enlazados, sacar el turno del frente solo reasigna `this.frente = this.frente.siguiente` sin mover ningún otro nodo en memoria.
