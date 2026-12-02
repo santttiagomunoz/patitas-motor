@@ -387,3 +387,54 @@ final  ────────────────────────�
 
 * **Por qué `.shift()` degrada a $O(n^2)$ al desencolar $n$ turnos:** Al sacar el elemento del índice `0` de un arreglo contiguo, el motor debe mover los $n - 1$ elementos restantes una posición hacia la izquierda para reindexarlos. Repetir `.shift()` para $100.000$ turnos implica $\frac{n(n - 1)}{2}$ desplazamientos acumulativos, es decir, $O(n^2)$ en total.
 * **Por qué la `Cola` con `Nodo` es $O(1)$ por operación y $O(n)$ en total:** Con punteros a `frente` y `final` y nodos enlazados, sacar el turno del frente solo reasigna `this.frente = this.frente.siguiente` sin mover ningún otro nodo en memoria.
+
+### mc-6.2-d2
+
+### calculo de orden de atencion 
+
+
+| macota | orden de atencion | hora llegada | hora atencion | minutos de espera |
+|---|---|---|---|---|
+| toby | 1 | 8:00 | 8:00 | 0 |
+| luna | 2 | 8:10 | 8:20 | 10 |
+| kira | 3 | 8:25 | 8:40 | 15 |
+| rocky | 4 | 9:00 | 9:00 | 0 |
+| max | 5 | 8:05 | 9:20 | 75 |
+| simón | 6 | 8:20 | 9:40 | 80 |
+| nala | 7 | 8:40 | 10:00 | 80 |
+
+
+### mc-7.5-d2 && mc-7.6-d2
+
+## Implementación de `Pila` (LIFO) y sistema Deshacer / Rehacer
+
+### 1. Justificación de diseño de `src/Pila.js`
+Para implementar la clase `Pila` se eligió una estructura enlazada **reutilizando la clase `Nodo`** en lugar de un arreglo nativo, manteniendo una referencia directa al `tope` y un contador interno `_tamanio`:
+
+* **Tiempo constante estricto $O(1)$:** Tanto `apilar(dato)` como `desapilar()` solo reasignan la referencia `this.tope` sin desplazamientos ni redimensionamientos de memoria interna (que en arreglos dinámicos son $O(1)$ amortizado, pero $O(n)$ en el peor caso al expandir capacidad).
+* **Consistencia estructural:** Mantiene la misma arquitectura basada en nodos utilizada en `ListaEnlazada` y `Cola` dentro del proyecto.
+
+| Método | Complejidad Temporal | Complejidad Espacial | Descripción |
+| :--- | :---: | :---: | :--- |
+| `apilar(dato)` | $O(1)$ | $O(1)$ | Crea un `Nodo`, lo enlaza al `tope` actual y actualiza `this.tope`. |
+| `desapilar()` | $O(1)$ | $O(1)$ | Retorna el dato del `tope` y avanza `this.tope = this.tope.siguiente`. |
+| `verTope()` | $O(1)$ | $O(1)$ | Consulta `this.tope.dato` sin modificar la pila. |
+| `estaVacia()` | $O(1)$ | $O(1)$ | Verifica si `this.tope === null`. |
+| `tamanio()` | $O(1)$ | $O(1)$ | Retorna el contador `this._tamanio`. |
+
+---
+
+### 2. Traza de ejecución: Deshacer y Rehacer (`Editor`)
+
+Secuencia ejecutada sobre el historial de una mascota (`[tope -> base]` en las pilas):
+
+| Paso | Operación | Historial resultante | `pilaDeshacer` (`tope -> base`) | `pilaRehacer` (`tope -> base`) | Observación |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **1** | `agregar A` | `[A]` | `[AGREGAR(A)]` | `[]` | Se registra `A` y se apila la acción. |
+| **2** | `agregar B` | `[A, B]` | `[AGREGAR(B), AGREGAR(A)]` | `[]` | Se registra `B` al final del historial. |
+| **3** | `eliminar A` | `[B]` | `[ELIMINAR(A), AGREGAR(B), AGREGAR(A)]` | `[]` | Se elimina `A` y se guarda el objeto eliminado para poder restaurarlo. |
+| **4** | `deshacer` | `[B, A]` | `[AGREGAR(B), AGREGAR(A)]` | `[ELIMINAR(A)]` | Revierte `eliminar A` reinsertando `A` y mueve la acción a `pilaRehacer`. |
+| **5** | `deshacer` | `[A]` | `[AGREGAR(A)]` | `[AGREGAR(B), ELIMINAR(A)]` | Revierte `agregar B` eliminando `B` y apila `AGREGAR(B)` en `pilaRehacer`. |
+| **6** | `rehacer` | `[A, B]` | `[AGREGAR(B), AGREGAR(A)]` | `[ELIMINAR(A)]` | Reaplica el tope de `pilaRehacer` (`AGREGAR(B)`) y lo devuelve a `pilaDeshacer`. |
+| **7** | `agregar C` | `[A, B, C]` | `[AGREGAR(C), AGREGAR(B), AGREGAR(A)]` | `[]` | **Regla aplicada:** al ejecutar una acción nueva, `pilaRehacer` se vacía por completo (se descarta `ELIMINAR(A)`). |
+| **8** | `rehacer` | `[A, B, C]` | `[AGREGAR(C), AGREGAR(B), AGREGAR(A)]` | `[]` | `pilaRehacer` está vacía; el método retorna `false` y **no realiza ningún cambio**. |
