@@ -1,5 +1,6 @@
 import { Nodo } from "../dia-1/Nodo-d1.js"
 
+//mc-7.1-d2
 export class Pila {
   constructor() {
     this.tope = null;

@@ -1,5 +1,6 @@
 import { Pila } from "./Pila-d2.js";
 
+//mc-7.2-d2
 export class Editor {
   constructor(registroClinico) {
     this.registro = registroClinico;
