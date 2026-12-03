@@ -127,5 +127,46 @@ export class ListaEnlazada{
 
     return null;
   }
+  //mc-11.1-d3
+  // 1a. Tamaño recursivo
+  tamanioRecursivo() {
+    const contarDesde = (nodo) => {
+      if (nodo === null) return 0;
+      return 1 + contarDesde(nodo.siguiente);
+    };
+    return contarDesde(this.cabeza);
+  }
 
+  // 1b. Costo total recursivo
+  costoTotalRecursivo() {
+    const sumarDesde = (nodo) => {
+      if (nodo === null) return 0;
+      const costoActual = typeof nodo.dato?.costo === "number" ? nodo.dato.costo : 0;
+      return costoActual + sumarDesde(nodo.siguiente);
+    };
+    return sumarDesde(this.cabeza);
+  }
+
+  // 1c. Búsqueda recursiva
+  buscarRecursivo(condicion) {
+    if (typeof condicion !== "function") return null;
+
+    const buscarDesde = (nodo) => {
+      if (nodo === null) return null;
+      if (condicion(nodo.dato)) return nodo.dato;
+      return buscarDesde(nodo.siguiente);
+    };
+
+    return buscarDesde(this.cabeza);
+  }
+
+  // 2. Imprimir del más reciente al más antiguo usando el call stack
+  imprimirAlReves() {
+    const imprimirDesde = (nodo) => {
+      if (nodo === null) return;
+      imprimirDesde(nodo.siguiente);
+      console.log(nodo.dato);
+    };
+    imprimirDesde(this.cabeza);
+  }
 }

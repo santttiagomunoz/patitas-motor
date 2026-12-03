@@ -1,5 +1,5 @@
 import { performance } from "node:perf_hooks";
-import { Cola } from "../src/dia-2/Cola-d2.js";
+import { Cola } from "../src/estructuras/Cola-d2.js";
 
 function generarTurnos(cantidad = 100000) {
   const mascotas = ["Lola", "Toby", "Mía", "Max", "Luna", "Rocky"];

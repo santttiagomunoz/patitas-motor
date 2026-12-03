@@ -1,5 +1,5 @@
-import { RegistroClinico } from "../dia-1/RegistroClinico-d1.js";
-import { ListaEnlazada } from "../dia-1/ListaEnlazada-d1.js";
+import { RegistroClinico } from "../dominio/RegistroClinico-d1.js";
+import { ListaEnlazada } from "../estructuras/ListaEnlazada-d1.js";
 
 const registro = new RegistroClinico();
 

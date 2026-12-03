@@ -1,4 +1,4 @@
-import {Nodo} from "../dia-1/Nodo-d1.js"
+import {Nodo} from "../estructuras/Nodo-d1.js"
 
 //mc-5.2-d2
 export class Cola{

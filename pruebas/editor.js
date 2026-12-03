@@ -1,5 +1,5 @@
-import { RegistroClinico } from "../src/dia-1/RegistroClinico-d1.js";
-import { Editor } from "../src/dia-2/Editor-d2.js";
+import { RegistroClinico } from "../src/dominio/RegistroClinico-d1.js";
+import { Editor } from "../src/dominio/Editor-d2.js";
 
 const registro = new RegistroClinico();
 const editor = new Editor(registro);

@@ -1,4 +1,4 @@
-import { ListaEnlazada } from "../src/ListaEnlazada-d1.js"
+import { ListaEnlazada } from "../src/estructuras/ListaEnlazada-d1.js"
 
 //mc-2.6-d1
 const lista1 = new ListaEnlazada()
